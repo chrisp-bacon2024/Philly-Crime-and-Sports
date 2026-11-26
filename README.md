@@ -34,6 +34,15 @@ By combining sports data and urban crime data, this project explores possible co
 3. Open `Philly Crime Data Exploration.ipynb` in Jupyter.
 4. Run all cells to reproduce analysis and visualizations.
 
+## Web Report
+The findings are also published as an interactive web report: **[christophermpalmer.com/datascience/phillycrimesports](https://christophermpalmer.com/datascience/phillycrimesports/)**.
+
+- `index.html`, `report.css` and `report.js` are the page. It uses the shared theme from christophermpalmer.com and draws its charts as SVG, with no libraries.
+- `report-data.json` holds the numbers the charts draw, already aggregated (about 180 KB), so the page never loads the raw data.
+- `scripts/export_report_data.py` regenerates `report-data.json` from `Data/`, repeating the notebook's cleaning steps: `python scripts/export_report_data.py` (needs pandas, NumPy and SciPy). It expects `Data/Crime Incidents/Crime Incidents from 2025.csv`, or a CSV passed with `--crime-2025`.
+- To preview it locally, serve the folder (`python -m http.server 8080`) and open <http://localhost:8080/>.
+- Pushing to `main` redeploys the portfolio (`.github/workflows/portfolio-update.yml`), so the hosted copy stays in sync.
+
 ## Example Visualization
 1. Scatter plot of Philadelphia Crimes per Day colored by whether or not Eagles played.
 ![Scatter Plot](Images/Philadelphia%20Crimes%20per%20Day%20vs%20Eagles%20Games.png)

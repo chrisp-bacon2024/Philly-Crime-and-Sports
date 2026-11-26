@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Philly Crime &amp; Sports</title>
+<meta name="description" content="Does crime in Philadelphia change when the Eagles play? An analysis of nine seasons of city crime reports against every Eagles game.">
+<!-- Shared theme from christophermpalmer.com (the portfolio build points this
+     at its own copy when the page is hosted there). -->
+<link rel="stylesheet" href="https://christophermpalmer.com/shared/theme/v1/theme.css">
+<link rel="stylesheet" href="report.css">
+<script src="report.js" type="module"></script>
+</head>
+<body>
+<main id="main" class="page report" tabindex="-1">
+
+<header class="report-header">
+<p class="eyebrow">Data science · Exploratory analysis</p>
+<h1 class="page-title">Philly Crime &amp; Sports</h1>
+<p class="lede">Does crime in Philadelphia change when the Eagles play? Nine seasons of city crime reports, from January&nbsp;2016 to the week after the 2025 Super Bowl, set against every Eagles game.</p>
+<p class="report-meta">
+<span class="badge">Python</span><span class="badge">pandas</span><span class="badge">seaborn</span><span class="badge">SciPy</span>
+<a href="https://github.com/chrisp-bacon2024/Philly-Crime-and-Sports/blob/main/Philly%20Crime%20Data%20Exploration.ipynb">Notebook on GitHub ↗<span class="sr-only"> (opens external site)</span></a>
+</p>
+</header>
+
+<dl class="stat-row" data-stats>
+<div class="stat"><dt>Crime reports</dt><dd data-stat="incidents">1.38 million</dd></div>
+<div class="stat"><dt>Eagles games</dt><dd data-stat="games">158</dd></div>
+<div class="stat"><dt>Days</dt><dd data-stat="days">3,334</dd></div>
+<div class="stat"><dt>Game day vs. daily crime</dt><dd><i>r</i> = <span data-stat="r">−0.17</span></dd></div>
+</dl>
+
+<section class="report-section summary" aria-labelledby="summary-title">
+<h2 class="section-title" id="summary-title">In short</h2>
+<ol class="findings">
+<li><strong>Slightly fewer crimes are reported on game days</strong>: 361 a day, against 417 on other days. The link is weak (<i>r</i> = −0.17), and most of it likely comes from <em>when</em> games are typically played, not from the games. Most games fall on weekends and kick off during the day, and both could be confounding variables.</li>
+<li><strong>Fraud moves most with game days, and that's a weekend effect.</strong> Fraud reports halve at weekends, when most games are played. On football-season Sundays they're about the same with or without a game.</li>
+<li><strong>Alcohol-related offenses barely move.</strong> Driving under the influence, public drunkenness and disorderly conduct are all within ±0.03 of no correlation.</li>
+<li><strong>Winning or losing makes little difference.</strong> Prime-time games see more crime, but prime-time games are often on Monday and Thursday nights, which see more crime anyway.</li>
+<li><strong>The stadium itself is the exception.</strong> Within half a mile of Lincoln Financial Field, reports rise from 0.4 a day to 3.1 on home game days.</li>
+</ol>
+</section>
+
+<section class="report-section" aria-labelledby="daily-title">
+<h2 class="section-title" id="daily-title">Crime on game days</h2>
+<p>Each dot is one day: how many crimes were reported across the city. Days the Eagles played are in green. Game days sit toward the low end of each season's cloud, which is where the weak negative correlation comes from.</p>
+<p>Every season also follows the same arc: reports are high in September and fall through the winter. That's true of all days, not only game days, so the likely cause is the season and the weather rather than football.</p>
+<figure class="chart-figure">
+<div class="chart" id="chart-daily" data-chart="daily"></div>
+<figcaption>Crime reports per day, 1 January 2016 to 15 February 2025. Hover or use the arrow keys for each day; days the Eagles played show the opponent and score.</figcaption>
+<details class="chart-table"><summary>Game days as a table</summary><div data-table="daily"></div></details>
+</figure>
+</section>
+
+<section class="report-section" aria-labelledby="types-title">
+<h2 class="section-title" id="types-title">Which crimes move with game days</h2>
+<p>Splitting reports by type shows which crimes go up or down on game days. Each bar is the correlation between that type's daily count and whether the Eagles played (types with at least 1,000 reports). Nearly every bar is close to zero.</p>
+<p>I expected alcohol-related offenses to rise with game-day drinking, but they're among the flattest. The strongest link is with fraud, in the opposite direction: fewer reports when the Eagles play.</p>
+<figure class="chart-figure">
+<div class="chart" id="chart-types" data-chart="types"></div>
+<figcaption>Correlation between each crime type's daily reports and game days. Below zero means fewer reports on game days. Alcohol-related offenses are in italics.</figcaption>
+<details class="chart-table"><summary>Correlations as a table</summary><div data-table="types"></div></details>
+</figure>
+</section>
+
+<section class="report-section" aria-labelledby="fraud-title">
+<h2 class="section-title" id="fraud-title">Fraud is a weekend story</h2>
+<p>Are Philadelphia's fraudsters taking the day off to watch the game? More likely, fraud reports simply drop at weekends, and the Eagles mostly play on Sundays. Colouring fraud reports by weekend shows the split clearly: weekends sit in a band of their own, far below weekdays (<i>r</i> = <span data-stat="fraud-weekend">−0.59</span>, against <span data-stat="fraud-game">−0.22</span> for game days).</p>
+<figure class="chart-figure">
+<div class="chart" id="chart-fraud" data-chart="fraud"></div>
+<figcaption>Fraud reports per day, with weekends in orange.</figcaption>
+</figure>
+<p>The fairest test compares like with like: Sundays in football season, with and without a game. The difference nearly disappears.</p>
+<figure class="chart-figure chart-figure--narrow">
+<div class="chart" id="chart-fraud-means" data-chart="fraud-means"></div>
+<figcaption>Average fraud reports per day. Football season here means September to February.</figcaption>
+<details class="chart-table"><summary>Fraud averages as a table</summary><div data-table="fraud"></div></details>
+</figure>
+</section>
+
+<section class="report-section" aria-labelledby="games-title">
+<h2 class="section-title" id="games-title">Wins, losses and kickoff times</h2>
+<p>On game days only: does the result or the kickoff time matter? Wins and losses have almost the same median. Prime-time games (7&nbsp;pm or later) stand out, with a higher median and a much wider spread.</p>
+<p>That fits the weekday pattern. Prime-time games include every Monday and Thursday night game, and those nights see more crime than Sundays whether or not there's football.</p>
+<figure class="chart-figure">
+<div class="chart" id="chart-boxes" data-chart="boxes"></div>
+<figcaption>Crime reports per day. Boxes span the middle half of days, the thick line is the median, and whiskers reach the furthest day within 1.5 times the box width; dots are days beyond that.</figcaption>
+<details class="chart-table"><summary>Box plot numbers as a table</summary><div data-table="boxes"></div></details>
+</figure>
+</section>
+
+<section class="report-section" aria-labelledby="map-title">
+<h2 class="section-title" id="map-title">Where crime is reported</h2>
+<p>Crime is reported almost everywhere in the city, but it concentrates in a few areas, and Lincoln Financial Field, in the stadium district at the south end of the city, normally sees very little.</p>
+<p>On days the Eagles play at home, that changes: the stadium becomes one of the busier spots in South Philadelphia, with <span data-stat="near-home">3.1</span> reports a day within half a mile, against <span data-stat="near-other">0.4</span> on other days. That's not surprising, since a stadium full of people will see more incidents than an empty one. Elsewhere, the two maps look much the same.</p>
+<figure class="chart-figure">
+<div class="chart" id="chart-maps" data-chart="maps"></div>
+<figcaption>Average crime reports per day in each hexagon (about 330&nbsp;m across), on every day and on the days the Eagles played at Lincoln Financial Field. The ring marks half a mile around the stadium.</figcaption>
+<details class="chart-table"><summary>Stadium figures as a table</summary><div data-table="maps"></div></details>
+</figure>
+</section>
+
+<section class="report-section" aria-labelledby="conclusion-title">
+<h2 class="section-title" id="conclusion-title">Conclusion</h2>
+<p>The Eagles' schedule says little about crime in Philadelphia. The small differences on game days mostly reflect when games are played: Sundays, in autumn and winter, and on the weeknights that already see more crime. Philadelphia is a big city, and while it can feel like everything revolves around the Eagles, most crime trends exist independently of them.</p>
+<p>The analysis did surface a strong weekly pattern in fraud reports, and a clear game-day effect around the stadium itself. Correlation is not causation, but both point at how the rhythm of the week shapes the city.</p>
+<h3 class="report-subhead">Ways to test this further</h3>
+<ul>
+<li>Including the Phillies, Sixers and Flyers, and more seasons, would show whether the pattern holds across sports.</li>
+<li>Controlling for season and day of the week directly, for example with a regression model, would separate the game-day effect from the weekly rhythm.</li>
+<li>Breaking the results down by neighbourhood and police district would show where any game-day effect is felt.</li>
+</ul>
+</section>
+
+<section class="report-section methods" aria-labelledby="methods-title">
+<h2 class="section-title" id="methods-title">Data and methods</h2>
+<ul>
+<li><strong>Crime:</strong> incident-level reports from the <a href="https://data.phila.gov/visualizations/crime-incidents">City of Philadelphia ↗<span class="sr-only"> (opens external site)</span></a>, 1 January 2016 to 15 February 2025 (the week after the Super Bowl). Each record is a police dispatch for a reported incident, not a conviction. Reports without a location were dropped.</li>
+<li><strong>Games:</strong> Eagles schedules and results for the 2016–2024 seasons, including playoffs, from <a href="https://fixturedownload.com/">FixtureDownload ↗<span class="sr-only"> (opens external site)</span></a>.</li>
+<li><strong>Days</strong> run midnight to midnight, Philadelphia time. Kickoff times are grouped as Early (1&nbsp;pm or earlier), Afternoon and Prime Time (7&nbsp;pm or later). Ties count as wins.</li>
+<li><strong>Correlations</strong> are point-biserial: a day's count of reports against whether the Eagles played that day. For each crime type, days with no reports of that type count as zero.</li>
+<li>The cleaning and analysis are in the <a href="https://github.com/chrisp-bacon2024/Philly-Crime-and-Sports/blob/main/Philly%20Crime%20Data%20Exploration.ipynb">Jupyter notebook ↗<span class="sr-only"> (opens external site)</span></a>; the charts on this page are drawn from numbers exported from the same steps.</li>
+</ul>
+</section>
+
+<div class="tip popover" id="chart-tip" aria-hidden="true" hidden></div>
+<p class="sr-only" id="chart-live" aria-live="polite"></p>
+</main>
+</body>
+</html>
