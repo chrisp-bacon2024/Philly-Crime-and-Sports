@@ -9,13 +9,24 @@
 const SVG = "http://www.w3.org/2000/svg";
 const css = getComputedStyle(document.documentElement);
 const reportStyle = getComputedStyle(document.querySelector(".report"));
+// Read when each chart is drawn (computed styles are live), so the charts
+// follow the site's light or dark mode; see onThemeChange below.
 const COLOR = {
-    game: reportStyle.getPropertyValue("--report-game").trim() || "#009494",
-    weekend: reportStyle.getPropertyValue("--report-weekend").trim() || "#d55e00",
-    context: css.getPropertyValue("--color-slate-500").trim() || "#64748b",
-    surface: css.getPropertyValue("--color-white").trim() || "#ffffff",
-    ink: css.getPropertyValue("--color-text").trim() || "#1e293b"
+    get game() { return reportStyle.getPropertyValue("--report-game").trim() || "#009494"; },
+    get weekend() { return reportStyle.getPropertyValue("--report-weekend").trim() || "#d55e00"; },
+    get context() { return css.getPropertyValue("--color-text-secondary").trim() || "#64748b"; },
+    get surface() { return css.getPropertyValue("--color-bg").trim() || "#ffffff"; },
+    get ink() { return css.getPropertyValue("--color-text").trim() || "#1e293b"; },
+    get axis() { return css.getPropertyValue("--color-label").trim() || "#475569"; }
 };
+
+// Calls back when the page switches between light and dark: the visitor's
+// device setting changed, or they used the site header's toggle (which sets
+// data-theme on <html>).
+function onThemeChange(callback) {
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", callback);
+    new MutationObserver(callback).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+}
 // Density classes for the maps: one hue, light to dark (ColorBrewer Reds).
 const RAMP = ["#fcbba1", "#fc9272", "#fb6a4a", "#ef3b2c", "#cb181d", "#99000d"];
 const RAMP_BREAKS = [0.03, 0.1, 0.3, 1, 3]; // reports per day per hexagon
@@ -312,7 +323,7 @@ function boxPanels(container, width, { panels, label }) {
             const cy = top + rowH / 2;
             const bh = 16;
             el("text", { x: m.left - 12, y: cy + 4, "text-anchor": "end", class: "row-label" }, svg).textContent = row.label;
-            const g = el("g", { stroke: css.getPropertyValue("--color-slate-600").trim() || "#475569", "stroke-width": 1 }, svg);
+            const g = el("g", { stroke: COLOR.axis, "stroke-width": 1 }, svg);
             el("line", { x1: x(row.lo), x2: x(row.q1), y1: cy, y2: cy }, g);
             el("line", { x1: x(row.q3), x2: x(row.hi), y1: cy, y2: cy }, g);
             el("line", { x1: x(row.lo), x2: x(row.lo), y1: cy - 5, y2: cy + 5 }, g);
@@ -559,7 +570,9 @@ function render(data) {
         document.querySelector(`[data-table="${key}"]`)?.replaceChildren(make());
     }
 
-    // Draw each chart at its container's width, and again when that changes.
+    // Draw each chart at its container's width, and again when that changes
+    // or the page switches between light and dark.
+    const redraws = [];
     for (const container of document.querySelectorAll("[data-chart]")) {
         const draw = charts[container.dataset.chart];
         let lastWidth = 0;
@@ -571,7 +584,12 @@ function render(data) {
                 draw(container, width);
             }
         }).observe(container);
+        redraws.push(() => lastWidth && draw(container, lastWidth));
     }
+    onThemeChange(() => {
+        hideTip();
+        redraws.forEach(redraw => redraw());
+    });
 }
 
 fetch(new URL("report-data.json", import.meta.url))

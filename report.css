@@ -17,12 +17,12 @@ body {
   line-height: var(--leading-body);
 }
 :where(a, button, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--color-navy);
+  outline: 2px solid var(--color-focus);
   outline-offset: 2px;
   box-shadow: 0 0 0 4px var(--color-focus-halo);
 }
 a {
-  color: var(--color-navy);
+  color: var(--color-link);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
@@ -70,7 +70,7 @@ a:hover { text-decoration-thickness: 2px; text-decoration-color: var(--color-sky
 .report {
   --report-game: #009494;
   --report-weekend: #d55e00;
-  --report-context: var(--color-slate-500);
+  --report-context: var(--color-text-secondary);
 }
 
 .report-header { text-align: center; }
@@ -152,7 +152,7 @@ a:hover { text-decoration-thickness: 2px; text-decoration-color: var(--color-sky
 .chart { position: relative; width: 100%; }
 .chart svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font-serif); }
 .chart:focus-visible {
-  outline: 2px solid var(--color-navy);
+  outline: 2px solid var(--color-focus);
   outline-offset: 4px;
   border-radius: var(--radius-inner);
 }
@@ -191,13 +191,13 @@ a:hover { text-decoration-thickness: 2px; text-decoration-color: var(--color-sky
 .axis text { font-size: 12px; fill: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
 .axis line, .axis path { stroke: var(--color-border); stroke-width: 1; }
 .grid line { stroke: var(--color-rule); stroke-width: 1; }
-.zero-line { stroke: var(--color-slate-500); stroke-width: 1; }
+.zero-line { stroke: var(--color-text-secondary); stroke-width: 1; }
 .row-label { font-size: 13px; fill: var(--color-text-ui); }
 .row-label.is-alcohol { font-style: italic; }
 .panel-title { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; fill: var(--color-label); }
 .value-label { font-size: 12px; fill: var(--color-text-ui); font-variant-numeric: tabular-nums; }
-.map-label { font-size: 13px; fill: var(--color-text); paint-order: stroke; stroke: var(--color-white); stroke-width: 3px; stroke-linejoin: round; }
-.crosshair { stroke: var(--color-slate-600); stroke-width: 1; pointer-events: none; }
+.map-label { font-size: 13px; fill: var(--color-text); paint-order: stroke; stroke: var(--color-bg); stroke-width: 3px; stroke-linejoin: round; }
+.crosshair { stroke: var(--color-label); stroke-width: 1; pointer-events: none; }
 .hover-ring { fill: none; stroke: var(--color-text); stroke-width: 2; pointer-events: none; }
 .hover-row { fill: var(--color-highlight-row); }
 
@@ -226,10 +226,10 @@ a:hover { text-decoration-thickness: 2px; text-decoration-color: var(--color-sky
   margin: var(--space-3) auto 0;
   font-size: var(--font-size-small);
 }
-.chart-table summary { cursor: pointer; color: var(--color-navy); }
+.chart-table summary { cursor: pointer; color: var(--color-link); }
 .chart-table > div { max-height: 360px; overflow: auto; margin-top: var(--space-2); border: 1px solid var(--color-rule); border-radius: var(--radius-control); }
 .chart-table table { width: 100%; border-collapse: collapse; }
 .chart-table th,
 .chart-table td { padding: 4px 10px; text-align: left; border-bottom: 1px solid var(--color-rule); }
-.chart-table th { position: sticky; top: 0; background: var(--color-slate-50); color: var(--color-label); font-weight: 700; }
+.chart-table th { position: sticky; top: 0; background: var(--color-surface-subtle); color: var(--color-label); font-weight: 700; }
 .chart-table td.num, .chart-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
